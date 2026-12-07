@@ -392,6 +392,8 @@ def main(argv=None):
     delimiter = args.delimiter
     if delimiter == "\\t":
         delimiter = "\t"
+    if delimiter is not None and len(delimiter) != 1:
+        parser.error("--delimiter must be a single character")
 
     results = []
     exit_code = 0
