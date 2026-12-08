@@ -85,6 +85,8 @@ def count_unquoted(line, delimiter):
 
 # Score each candidate delimiter by how consistent its per-line count is
 def sniff_delimiter(text, sample_lines=100):
+    if sample_lines < 1:
+        raise ValueError("sample_lines must be at least 1, got %d" % sample_lines)
     lines = [line for line in text.splitlines()[:sample_lines] if line.strip()]
     if not lines:
         return ",", {}

@@ -70,6 +70,10 @@ class DelimiterTests(unittest.TestCase):
     def test_quoted_delimiter_is_not_counted(self):
         self.assertEqual(csv_preflight.count_unquoted('a,"b,c",d', ","), 2)
 
+    def test_non_positive_sample_lines_is_rejected(self):
+        with self.assertRaises(ValueError):
+            csv_preflight.sniff_delimiter("a,b\n1,2\n", sample_lines=0)
+
 
 class AnalysisTests(unittest.TestCase):
     def test_clean_file_has_no_findings(self):
