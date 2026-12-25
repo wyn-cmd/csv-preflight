@@ -270,6 +270,14 @@ def analyse(text, delimiter=",", quotechar='"', max_ragged=5):
 def inspect_file(path, delimiter=None, quotechar='"', max_bytes=DEFAULT_MAX_BYTES):
     raw = read_bytes(path, max_bytes)
     encoding, source = detect_encoding(raw)
+    # Decode trial to confirm the detected codec exists and handles the bytes
+    try:
+        if not encoding:
+            raise LookupError('no encoding detected')
+        raw.decode(encoding)
+    except (UnicodeDecodeError, LookupError):
+        encoding = 'latin-1'
+        source = 'latin-1-fallback'
 
     findings = []
     if b"\x00" in raw and not encoding.startswith(("utf-16", "utf-32")):
